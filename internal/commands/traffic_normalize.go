@@ -70,7 +70,7 @@ func normalizeTrafficEvents(raw []map[string]any, query trafficQuery, area traff
 
 	feedWarning := timeseriesEventFeedWarning(newestTrafficEventTimestamp(deduped), "PROVINCE_BZ")
 	if normalizeTrafficTypeName(query.Type) == "bike" {
-		feedWarning += "; active reflects the stored date range, not verified current status. For current cycle-route notices, run: odh traffic search radroute --today --source content --json"
+		feedWarning += bikeArchiveCaveat(deduped, newestTrafficEventTimestamp(deduped))
 	}
 	warnings := []string{feedWarning}
 	if len(events) != len(deduped) {
