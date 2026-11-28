@@ -1,0 +1,28 @@
+version: 2
+
+# Weekly dependency PRs, for the same reason as the canary: upstream drift here
+# arrives without warning, and a PR is where it gets read. They also keep the
+# repository active, which stops GitHub from disabling the scheduled workflows in
+# this private repo after 60 idle days.
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
