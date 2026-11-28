@@ -197,7 +197,7 @@ func TestRunTrafficEventsContentSourceMapsAnnouncements(t *testing.T) {
 		t.Fatalf("unexpected roadwork identity: %#v", roadwork)
 	}
 	if roadwork.Start != "2026-05-10T22:00:00Z" || roadwork.End != "" {
-		t.Fatalf("open announcement must keep an empty end: %#v", roadwork)
+		t.Fatalf("open announcement must leave end unset (omitted from JSON): %#v", roadwork)
 	}
 	if roadwork.PublishedAt != "2999-05-15T08:20:00.5968609+00:00" {
 		t.Fatalf("unexpected published_at: %#v", roadwork)
