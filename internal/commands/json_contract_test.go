@@ -99,6 +99,9 @@ func TestJSONContractContentOpenEndOmitted(t *testing.T) {
 // local timezone shifts, so the golden endpoint stays comparable.
 var announcementRangeParams = regexp.MustCompile(`(begin|end)=[^&"]*`)
 
+// feedAgePattern matches the moving part of the feed-age warning.
+var feedAgePattern = regexp.MustCompile(`\(\d+ (days|months|years) old\)`)
+
 func normalizeAnnouncementRange(actual []byte) []byte {
 	return announcementRangeParams.ReplaceAll(actual, []byte("$1=RANGE"))
 }
@@ -293,6 +296,9 @@ func assertGoldenJSON(t *testing.T, name string, actual []byte, serverURL string
 		t.Fatalf("read golden %s: %v", expectedPath, err)
 	}
 	actual = bytes.ReplaceAll(actual, []byte(serverURL), []byte("https://example.test"))
+	// The feed warning states how old the newest row is, which changes daily;
+	// the golden pins the sentence, not today's number.
+	actual = feedAgePattern.ReplaceAll(actual, []byte("(<age> old)"))
 
 	var expectedValue any
 	if err := json.Unmarshal(expected, &expectedValue); err != nil {

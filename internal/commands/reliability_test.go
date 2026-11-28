@@ -48,6 +48,15 @@ func TestBikeFeedWarningPrecedesResults(t *testing.T) {
 		!strings.Contains(warnings[0], "odh traffic search radroute --today --source content --json") {
 		t.Fatalf("first warning must explain age and the current cycle search: %v", warnings)
 	}
+	// The issue's done criterion: the age has to be stated, not left as a date
+	// the reader subtracts from. Both the feed age and the reach of the returned
+	// archive belong in that first warning.
+	if !strings.Contains(warnings[0], "old)") {
+		t.Fatalf("first warning must state the age of the newest row: %v", warnings)
+	}
+	if !strings.Contains(warnings[0], "1 notice returned, the oldest starting 2019-04-05, 6 years before the newest row (2025-09-15)") {
+		t.Fatalf("first warning must state how far back the returned notices reach: %v", warnings)
+	}
 	for _, format := range []string{"table", "markdown"} {
 		var stdout bytes.Buffer
 		if err := writeTrafficOutput(&stdout, trafficResult{

@@ -8,6 +8,16 @@ SPDX-License-Identifier: CC0-1.0
 
 All notable changes to `odh-cli` are documented here.
 
+## Unreleased
+
+- The traffic feed warning states how old the newest row is (`14 months old`)
+  instead of only printing its date, so a frozen feed cannot be read as current
+  without the reader subtracting dates.
+- A `--type bike` answer also states how far back the returned notices reach
+  (`19 notices returned, the oldest starting 2019-04-05, 6 years before the
+  newest row`). Those cycle notices are kept by the Mobility feed but stopped
+  being updated years ago, and they still arrive marked `active`.
+
 ## v0.7.1 - 2026-09-22
 
 - Correct `mobility latest` help examples and the README transit journey to use
