@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC0-1.0
 
 All notable changes to `odh-cli` are documented here.
 
-## Unreleased
+## v0.7.2 - 2026-11-28
 
 - The traffic feed warning states how old the newest row is (`14 months old`)
   instead of only printing its date, so a frozen feed cannot be read as current

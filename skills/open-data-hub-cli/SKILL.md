@@ -13,7 +13,7 @@ metadata:
             {
               "id": "go",
               "kind": "go",
-              "module": "github.com/galjos/odh-cli/cmd/odh@v0.7.1",
+              "module": "github.com/galjos/odh-cli/cmd/odh@v0.7.2",
               "bins": ["odh"],
               "label": "Install odh CLI (go)",
             },
@@ -33,12 +33,12 @@ odh version
 odh doctor --timeout 10s # local doctor flag, not the global --timeout
 ```
 
-Need `odh v0.7.1` or newer for the current command contracts, dataset guidance, source/provenance fields, traffic helpers, GTFS/transit, filtered latest measurements, comma-safe `--param`, `transit journey --with-realtime`, and MCP server mode. Installs below pin v0.7.1.
+Need `odh v0.7.2` or newer for the current command contracts, dataset guidance, source/provenance fields, traffic helpers, GTFS/transit, filtered latest measurements, comma-safe `--param`, `transit journey --with-realtime`, and MCP server mode. Installs below pin v0.7.2.
 
 Preferred manual install options:
 
 ```bash
-go install github.com/galjos/odh-cli/cmd/odh@v0.7.1
+go install github.com/galjos/odh-cli/cmd/odh@v0.7.2
 brew install galjos/odh/odh
 ```
 
