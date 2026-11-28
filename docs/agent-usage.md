@@ -229,7 +229,7 @@ This source supports `--from`/`--to`/`--today`, `--near`/`--radius`, `--search`,
 
 Results leave `zone_id`, `road`, and `severity` empty, and the response warns about it. An empty value there means this source cannot supply the field, not that the event has no zone, road, or severity.
 
-An announcement stays open until the provider sets an end time, so an empty `end` means ongoing. `active` is true only for announcements that overlap the requested range and have not ended yet; already-ended ones are hidden and counted in a warning unless `--include-expired` is passed. A `stale` flag here only means the record has not changed upstream for 30 days, which is normal for long-running restrictions and is not evidence that they are over.
+An announcement stays open until the provider sets an end time, so an absent `end` means ongoing — the key is omitted, not empty, so read it with `event.get("end")`. `active` is true only for announcements that overlap the requested range and have not ended yet; already-ended ones are hidden and counted in a warning unless `--include-expired` is passed. A `stale` flag here only means the record has not changed upstream for 30 days, which is normal for long-running restrictions and is not evidence that they are over.
 
 If a user needs an exact public traffic bulletin, compare the Open Data Hub result with the official traffic service outside this CLI and state both the source and timestamp used. Do not imply that `odh traffic` silently switched to another upstream feed.
 
