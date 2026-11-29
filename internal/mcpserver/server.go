@@ -19,26 +19,15 @@ import (
 // code. Implementations must be safe for concurrent calls.
 type ExecFunc func(ctx context.Context, args []string, stdout, stderr io.Writer) int
 
-const serverInstructions = `odh exposes public Open Data Hub (NOI Techpark) data for South Tyrol
-and beyond: traffic events, A22 feeds, mobility time series, public
-transport timetables, GTFS-RT, tourism data, and data-quality
-diagnostics.
+const serverInstructions = `odh exposes public Open Data Hub (NOI Techpark) data (mostly South Tyrol):
+traffic, A22, mobility time series, STA GTFS/GTFS-RT transit, tourism, and diagnostics.
 
-Ground rules for answering from these tools:
-- Discover before filtering: use mobility_origins, mobility_types,
-  traffic_zones, and transit_stops_search instead of guessing IDs,
-  origins, or place aliases.
-- Surface the "warnings" arrays and stderr diagnostics in answers;
-  never present stale or hidden rows as current conditions.
-- Run the diagnostics_* tools before making claims from data areas
-  with known freshness caveats (EV charging, parking forecasts,
-  Tourism events).
-- Unsupported capabilities (historical delay probabilities, past A22
-  incidents) are reported explicitly; do not work around them by
-  guessing.
-
-Tool outputs are the documented odh JSON contracts; see
-docs/json-contracts.md in the odh-cli repository.`
+Rules:
+- Discover before filtering (datasets_guide, mobility_origins, mobility_types, traffic_zones, transit_stops_search).
+- Surface returned warnings and stderr diagnostics; never present stale, hidden, or empty feeds as current/clear.
+- For current provincial road notices, pass source="content" on traffic_* tools (default source="odh" is a frozen Timeseries feed).
+- Run diagnostics_* before answering EV availability, parking forecast, or Tourism event questions. In parking forecasts, current is free spaces and forecast is occupied vehicles.
+- Unsupported capabilities (historical delay probabilities, past A22 incidents) are reported explicitly; do not guess.`
 
 // New builds an MCP server exposing the curated odh tool surface.
 // Tool calls are executed through exec.

@@ -6,33 +6,13 @@ SPDX-License-Identifier: CC0-1.0
 
 # Skills
 
-The repository includes an agent skill for using `odh`:
+The agent skill lives at [skills/open-data-hub-cli/SKILL.md](../skills/open-data-hub-cli/SKILL.md) and is structured for ClawHub/OpenClaw registries.
 
-- `skills/open-data-hub-cli/SKILL.md`
+Frontmatter declares `odh` under `metadata.openclaw.requires.bins` with Homebrew (`galjos/odh/odh`) and Go (`github.com/galjos/odh-cli/cmd/odh@v0.7.3`) installers.
 
-The skill is intentionally small and contains only operational guidance for agents. It is suitable for ClawHub-style registries that publish a folder containing `SKILL.md`.
-
-The skill should stay focused on runtime behavior:
-
-- prefer `odh` commands over browser scraping,
-- run `odh doctor` before relying on upstream data,
-- run `odh datasets guide <topic> --format json` before guessing an unfamiliar dataset/source path,
-- parse stdout as JSON only after adding `--json` or `--format json` to commands that default to compact table output,
-- treat stderr as diagnostics,
-- verify geographic claims from returned fields,
-- use `odh gtfs` and `odh transit` for public-transport timetable and live-feed questions,
-- use `odh traffic today` or `odh traffic events` for South Tyrol roadworks, closures, and road events from Open Data Hub `PROVINCE_BZ`,
-- use `odh diagnostics` before answering EV availability, parking forecast, or Tourism event-discovery questions,
-- use `odh a22 status` for A22 traffic checks.
-
-The skill frontmatter also declares the `odh` runtime binary through `metadata.openclaw.requires.bins` and exposes a Go installer for OpenClaw setup flows. This is the ClawHub/OpenClaw-native way to tell an agent host that the skill depends on an external CLI.
-
-ClawHub publishing uses the ClawHub CLI:
+Publish to ClawHub after releasing the matching CLI version:
 
 ```bash
-clawhub skill publish "$(pwd)/skills/open-data-hub-cli" --version 0.7.0 --clawscan-note "Uses network access only through the odh CLI to query public Open Data Hub endpoints. Declares odh as a required binary and provides an OpenClaw Go installer hint; manual setup uses Go or Homebrew."
+clawhub inspect open-data-hub-cli --versions
+clawhub skill publish "$(pwd)/skills/open-data-hub-cli" --version 0.7.4 --clawscan-note "Uses network access only through the odh CLI to query public Open Data Hub endpoints. Declares odh as a required binary with Homebrew and Go installer hints."
 ```
-
-The skill has its own version history. Check `clawhub inspect open-data-hub-cli --versions` before choosing a new version; it may differ from the CLI release. Publish the required CLI version before publishing the skill that installs it.
-
-Publishing to ClawHub makes the skill public under ClawHub's registry terms.

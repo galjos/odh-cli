@@ -8,6 +8,17 @@ SPDX-License-Identifier: CC0-1.0
 
 All notable changes to `odh-cli` are documented here.
 
+## v0.7.3 - 2026-11-29
+
+- Add `current_unit` (`free_spaces`) and `forecast_unit` (`occupied_vehicles`) to
+  `diagnostics parking-forecasts` JSON so agents do not confuse opposite units.
+- Remove stale `ALPERIA` examples from `diagnostics ev-charging` and MCP tool
+  descriptions; document A22 `LinkStation` LDS live traffic in MCP and skill docs.
+- Deduplicate and tighten MCP tool schemas and server instructions to reduce
+  context-window overhead.
+- Add Homebrew (`galjos/odh/odh`) installer ahead of Go in the OpenClaw skill
+  metadata and tighten `SKILL.md`, `README.md`, `docs/mcp.md`, and `docs/skills.md`.
+
 ## v0.7.2 - 2026-11-28
 
 - The traffic feed warning states how old the newest row is (`14 months old`)

@@ -50,7 +50,7 @@ This command is intentionally conservative: if no fresh active rows are found,
 do not report stale inactive rows as current charger availability.`,
 		Example: `  odh diagnostics ev-charging --origin <ORIGIN> --fresh-within 24h
   odh diagnostics ev-charging --fresh-within 2h --limit 20
-  odh diagnostics ev-charging --origin ALPERIA --request-limit 10000`,
+  odh diagnostics ev-charging --request-limit 10000`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			result, err := r.fetchFilteredMobilityLatest(cmd.Context(), mobilityLatestFilter{
@@ -94,7 +94,7 @@ do not report stale inactive rows as current charger availability.`,
 			})
 		},
 	}
-	evCmd.Flags().StringVar(&evOrigin, "origin", "", "optional sorigin filter, for example ALPERIA")
+	evCmd.Flags().StringVar(&evOrigin, "origin", "", "optional sorigin filter (discover via mobility origins)")
 	evCmd.Flags().StringVar(&evFreshWithin, "fresh-within", defaultDiagnosticFreshWithin, "freshness window for current availability rows")
 	evCmd.Flags().IntVar(&evLimit, "limit", 10, "maximum filtered rows to include")
 	evCmd.Flags().IntVar(&evRequestLimit, "request-limit", 10000, "raw upstream rows to inspect before local filtering")
@@ -169,6 +169,8 @@ current_only so agents can answer availability without inventing forecasts.`,
 				"origin":           strings.TrimSpace(parkOrigin),
 				"fresh_within":     strings.TrimSpace(parkFreshWithin),
 				"forecast_minutes": parkMinutes,
+				"current_unit":     "free_spaces",
+				"forecast_unit":    "occupied_vehicles",
 				"current":          current,
 				"forecast":         forecast,
 				"warnings":         warnings,

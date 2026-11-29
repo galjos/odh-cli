@@ -1750,6 +1750,8 @@ func TestRunDiagnosticsParkingForecastsKeepsStaleForecastUnavailable(t *testing.
 		t.Fatalf("Run exit = %d, stderr = %s", code, stderr.String())
 	}
 	if !strings.Contains(stdout.String(), `"verdict": "current_only"`) ||
+		!strings.Contains(stdout.String(), `"current_unit": "free_spaces"`) ||
+		!strings.Contains(stdout.String(), `"forecast_unit": "occupied_vehicles"`) ||
 		!strings.Contains(stdout.String(), "no fresh parking forecast rows found") ||
 		!strings.Contains(stdout.String(), `"count": 1`) {
 		t.Fatalf("unexpected stdout: %s", stdout.String())
